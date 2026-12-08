@@ -1,0 +1,153 @@
+/* HERO + GAME COLLAGE
+   Loaded after App.css and Updates.css, so it overrides the earlier hero rules.
+   Restores the full-bleed collage (rows fill the whole hero height) and the
+   left-aligned "We help games hit the Frontpage." layout. */
+
+.portfolio-experience .pf-hero {
+  --hero-green: #28e878;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100svh;
+  padding: 130px max(7vw, calc((100vw - 1400px) / 2)) 90px;
+  background: #000;
+}
+.portfolio-experience .pf-hero::before { display: none; }
+
+/* ---- collage: three rows that fill the hero edge to edge ---- */
+.portfolio-experience .collage {
+  --collage-gap: clamp(8px, 0.75vw, 12px);
+  --wscale: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--collage-gap);
+  padding: var(--collage-gap) 0 0;
+  opacity: 1;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+.portfolio-experience .collage-row { height: auto; min-height: 0; overflow: hidden; }
+.portfolio-experience .collage-row.row-1 { flex: 0.85 1 0; }
+.portfolio-experience .collage-row.row-2 { flex: 1.05 1 0; }
+.portfolio-experience .collage-row.row-3 { flex: 0.95 1 0; }
+.portfolio-experience .collage-set { gap: var(--collage-gap); padding-right: var(--collage-gap); }
+
+.portfolio-experience .collage-panel {
+  width: calc(var(--w, 28) * 1vw * var(--wscale));
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.portfolio-experience .game-panel:hover { filter: none; z-index: auto; }
+.portfolio-experience .panel-img { filter: saturate(0.78) brightness(0.66) contrast(1.06); }
+.portfolio-experience .game-panel:hover .panel-img { filter: saturate(0.95) brightness(0.88) contrast(1.06); }
+.portfolio-experience .game-panel:focus-visible { outline: 2px solid var(--hero-green); outline-offset: -3px; }
+.portfolio-experience .game-panel-name { right: auto; left: 16px; bottom: 14px; font-size: clamp(11px, 1vw, 15px); letter-spacing: -0.025em; text-transform: none; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+.portfolio-experience .game-panel-name::after { content: " ↗"; color: var(--hero-green); }
+
+.portfolio-experience .collage-shade {
+  z-index: 4;
+  background:
+    radial-gradient(ellipse at 60% 45%, transparent 35%, rgba(0, 0, 0, 0.8) 100%),
+    radial-gradient(ellipse 55% 55% at 30% 52%, rgba(0, 0, 0, 0.5), transparent 72%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.15) 48%, rgba(0, 0, 0, 0.1) 75%, rgba(0, 0, 0, 0.3)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 22%, transparent 55%, rgba(0, 0, 0, 0.8));
+}
+
+/* ---- hero copy: left aligned, mixed case ---- */
+.portfolio-experience .pf-hero-inner {
+  position: relative;
+  z-index: 5;
+  align-items: flex-start;
+  width: min(900px, 100%);
+  max-width: none;
+  margin-top: 10px;
+  padding: 0;
+  text-align: left;
+  pointer-events: none; /* lets the artwork behind the text react to hover/click */
+}
+.portfolio-experience .pf-hero-inner a { pointer-events: auto; }
+
+.portfolio-experience .pf-hero-inner h1 {
+  width: auto;
+  max-width: 1050px;
+  font-size: clamp(55px, 7.2vw, 104px);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+  text-transform: none;
+  text-wrap: initial;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+.portfolio-experience .pf-hero-inner h1 em {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.portfolio-experience .green-dot { color: var(--hero-green); }
+
+.portfolio-experience .green-underline {
+  width: min(405px, 60vw);
+  height: 5px;
+  margin: 22px 0 18px 10%;
+  border-radius: 99px;
+  background: var(--hero-green);
+  box-shadow: 0 0 18px rgba(40, 232, 120, 0.45);
+  transform: rotate(-1deg);
+  animation: hero-underline-draw 1.2s cubic-bezier(0.22, 0.8, 0.2, 1) 0.3s both;
+}
+@keyframes hero-underline-draw {
+  from { transform: scaleX(0) rotate(-1deg); transform-origin: left; }
+  to { transform: scaleX(1) rotate(-1deg); transform-origin: left; }
+}
+
+.portfolio-experience .hero-description {
+  max-width: 510px;
+  color: rgba(245, 245, 242, 0.88);
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.75;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+.portfolio-experience .hero-actions { justify-content: flex-start; gap: 12px; margin-top: 32px; }
+.portfolio-experience .button-primary,
+.portfolio-experience .button-secondary { gap: 17px; padding: 0 23px; font-size: 13px; letter-spacing: 0; }
+.portfolio-experience .button-primary { border-color: transparent; background: var(--hero-green); color: #06130b; box-shadow: 0 0 28px rgba(40, 232, 120, 0.22); }
+.portfolio-experience .button-primary:hover { background: var(--hero-green); box-shadow: 0 0 40px rgba(40, 232, 120, 0.42); }
+.portfolio-experience .button-secondary { border-color: rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.35); }
+.portfolio-experience .hero-index { right: 7%; bottom: 35px; color: rgba(255, 255, 255, 0.4); }
+
+/* ---- tablet / phone ---- */
+@media (max-width: 1000px) {
+  .portfolio-experience .collage { --wscale: 1.3; }
+}
+@media (max-width: 700px) {
+  .portfolio-experience .pf-hero { padding: 125px 7% 90px; }
+  .portfolio-experience .collage { --collage-gap: 8px; --wscale: 1.9; }
+  .portfolio-experience .pf-hero-inner h1 { font-size: clamp(49px, 12vw, 76px); }
+  .portfolio-experience .hero-description { max-width: 390px; }
+  .portfolio-experience .hero-actions { flex-direction: row; width: auto; }
+  .portfolio-experience .button-primary,
+  .portfolio-experience .button-secondary { width: auto; }
+  .portfolio-experience .collage-shade {
+    background:
+      radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.75) 100%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.4)),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 25%, transparent 50%, rgba(0, 0, 0, 0.7));
+  }
+}
+@media (max-width: 420px) {
+  .portfolio-experience .hero-actions { flex-direction: column; width: min(100%, 260px); }
+  .portfolio-experience .button-primary,
+  .portfolio-experience .button-secondary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-experience .green-underline { animation: none; }
+}
